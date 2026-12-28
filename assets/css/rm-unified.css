@@ -57,3 +57,18 @@ body{background:var(--rm-ivory)}
  .rm-unified-header .rm-urgent{order:3;width:100%}
  .rm-unified-header .rm-unified-nav{order:4}
 }
+
+/* Navegação clínica do RPD: quatro atalhos no rodapé, sem slogan. */
+.rpd-footer .rpd-footer-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(640px,calc(100% - 32px));margin:0 auto 22px;padding:4px 0 14px;position:static;inset:auto;z-index:auto;background:transparent;border:0;border-bottom:1px solid #ffffff2e;backdrop-filter:none;box-shadow:none}
+.rpd-footer-nav a{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;min-width:0;min-height:56px;padding:7px 2px;border-radius:8px;color:var(--rm-ivory);font:600 .84rem/1.2 system-ui,sans-serif;text-decoration:none;text-align:center}
+.rpd-footer-nav a:hover,.rpd-footer-nav a:focus-visible{background:#ffffff14;color:var(--rm-gold)}
+.rpd-footer-nav svg{display:block;width:25px;height:25px;flex:none}
+.rpd-footer .rm-footer-crp{margin-top:5px}
+@media(max-width:760px){
+ .rpd-has-footer-nav{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+ html:has(.rpd-has-footer-nav){scroll-padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+ .rpd-footer .rpd-footer-nav{position:fixed;inset:auto 0 0;width:100%;margin:0;padding:5px 6px calc(5px + env(safe-area-inset-bottom,0px));z-index:45;background:var(--rm-petrol);border:0;border-top:1px solid #ffffff24;box-shadow:0 -3px 16px #103c3925}
+ .rpd-footer-nav a{min-height:58px;font-size:.73rem}
+ .rpd-has-footer-nav .toast{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+}
+@media print{.rpd-footer,.rpd-footer-nav{display:none!important}.rpd-has-footer-nav{padding-bottom:0!important}}
