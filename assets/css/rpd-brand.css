@@ -1,0 +1,30 @@
+/* Ajustes de integração do formulário RPD com a marca compartilhada. */
+:root{--bg:#f6f4ed;--primary:#103c39;--primary2:#103c39;--ink:#193c38;--muted:#52645d;--surface2:#e5ebe3;--border:#d4dfd7;--gold:#795e32;--goldsoft:#f1e8d5}
+html{scroll-padding-top:16px}
+.rm-unified-header .rm-unified-nav{backdrop-filter:none;z-index:auto}
+.rm-unified-hero .rm-hero-title{font-size:clamp(2rem,3.9vw,3.9rem);max-width:19ch}
+.rpd-hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.rpd-secondary-link{color:var(--rm-ivory);font-weight:600;padding:12px 6px}
+body>footer.rm-unified-footer{max-width:none;margin:0;padding:30px 0}
+.btn-primary{background:var(--rm-petrol);color:#fff}
+.btn-primary:hover{background:#24534c}
+.btn,.rm-hero-button{min-height:44px;border-radius:8px}
+.shell{border-radius:16px}
+.section-head h2{font-family:Georgia,serif;font-weight:400;color:var(--rm-petrol)}
+.rpd-media{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start}
+.rpd-media video{width:100%;aspect-ratio:16/9;display:block;background:#103c39;border-radius:12px}
+.rpd-media audio{width:100%;display:block}
+.rpd-media h3{margin:0 0 6px}.rpd-media p{margin:0 0 12px}.rpd-media details{margin-top:15px}
+.rpd-extra{margin-top:20px}.rpd-extra .media-grid{margin-top:12px}
+.rpd-trail{list-style:none;counter-reset:trail;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:0 0 20px;padding:0}
+.rpd-trail li{counter-increment:trail;position:relative;padding:12px 0;border-top:1px solid var(--border)}
+.rpd-trail li:before{content:counter(trail);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--primary);color:white;font-weight:700;margin-bottom:8px}
+.rpd-trail b,.rpd-trail span{display:block}.rpd-trail span{color:var(--muted);font-size:.9rem}
+.rpd-trail li:not(:last-child):after{content:"→";position:absolute;right:0;top:15px;color:#647a70}
+@media(max-width:700px){.rpd-media{grid-template-columns:1fr;gap:16px}.rpd-trail{grid-template-columns:1fr;gap:0}.rpd-trail li{display:grid;grid-template-columns:34px 1fr;column-gap:12px;padding:10px 0}.rpd-trail li:before{grid-row:1/3;margin:0}.rpd-trail li:after{display:none}.rpd-hero-actions{align-items:flex-start}.rpd-media video{border-radius:9px}}
+@media print{.rm-unified-header,.rm-unified-intro,.rm-unified-footer{display:none!important}}
+.rpd-evolution{list-style:none;padding:0;display:grid;gap:12px}
+.rpd-evolution li{padding:12px 16px;border:1px solid var(--border);border-radius:10px}
+.rpd-evolution-row{display:grid;gap:4px;margin-top:6px;font-size:.88rem}
+.rpd-evolution-row progress{width:min(100%,320px);height:10px;accent-color:var(--primary)}
+.rpd-evolution-row progress+progress{accent-color:#8a7548}

@@ -3,6 +3,7 @@ const { test, expect } = require('@playwright/test');
 async function reachStep3(page){
   await page.locator('#situation').fill('Recebi uma mensagem curta e fiquei em dúvida sobre o significado.');
   await page.locator('.step[data-step="1"] .next').click();
+  await expect(page.locator('.step[data-step="2"]')).toBeVisible();
   await page.locator('#emotion_0').check({ force: true });
   await page.locator('.step[data-step="2"] .next').click();
   await page.locator('#thought').fill('A pessoa deve estar chateada comigo.');
@@ -12,6 +13,7 @@ async function reachEssentialSummary(page){
   await page.locator('#modeEssential').check({ force: true });
   await page.locator('#situation').fill('Recebi uma mensagem curta.');
   await page.locator('.step[data-step="1"] .next').click();
+  await expect(page.locator('.step[data-step="2"]')).toBeVisible();
   await page.locator('#emotion_0').check({ force: true });
   await page.locator('.step[data-step="2"] .next').click();
   await page.locator('#thought').fill('Fiz algo errado.');
@@ -41,6 +43,7 @@ test('release, identificação profissional e links críticos estão coerentes',
 test('áudio N3 e carregador de vídeo permanecem disponíveis e vídeo é opt-in', async ({ page }) => {
   await expect(page.locator('audio source[src^="./audio/rpd1-n3.mp3"]')).toHaveCount(1);
   await expect(page.locator('#videoSlot iframe')).toHaveCount(0);
+  await page.locator('.rpd-extra summary').click();
   await page.locator('#loadVideo').click();
   await expect(page.locator('#videoSlot iframe')).toHaveAttribute('src', /youtube-nocookie\.com/);
 });
@@ -93,6 +96,7 @@ test('modo essencial mostra apenas próximo passo na etapa de ação', async ({ 
   await page.locator('#modeEssential').check({ force: true });
   await page.locator('#situation').fill('Situação breve.');
   await page.locator('.step[data-step="1"] .next').click();
+  await expect(page.locator('.step[data-step="2"]')).toBeVisible();
   await page.locator('#emotion_0').check({ force: true });
   await page.locator('.step[data-step="2"] .next').click();
   await page.locator('#thought').fill('Algo vai dar errado.');

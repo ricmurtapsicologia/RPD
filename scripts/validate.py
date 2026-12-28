@@ -15,7 +15,7 @@ audio_js = (ROOT / "assets/js/audio-n3.js").read_text(encoding="utf-8")
 
 required_html = [
     f'content="{version}"', f'app.css?v={version}', f'print.css?v={version}', f'app.js?v={version}',
-    f'"softwareVersion":"{version}"', f'RPD <span class="version">v{version}</span>',
+    f'"softwareVersion":"{version}"', 'Richelmy Murta | Psicologia Clínica', 'rm-blueprint-release', 'id="rpdTutorial"',
     'Richelmy Murta Pinto · Psicólogo clínico · CRP 04/54.383',
     'href="tel:188"', 'aria-label="Ligar para o CVV no número 188"',
     'id="loadVideo"', 'id="videoSlot"', 'id="modeEssential"', 'id="modeFull"',
